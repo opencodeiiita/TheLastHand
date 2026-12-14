@@ -1,5 +1,8 @@
 #include "tower_system.hpp"
 
+#include <algorithm>
+#include <random>
+
 
 TowerStats EffectiveStats(const GameState& state, const Tower& tower) {
     const TowerLevelStats& base = tower.def->levels[tower.level - 1];
@@ -20,27 +23,67 @@ TowerStats EffectiveStats(const GameState& state, const Tower& tower) {
 }
 
 bool LevelUpTower(GameState& state, int slot) {
-    (void)state; (void)slot;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    if (slot < 0 || slot >= static_cast<int>(state.slots.size())) return false;
+    auto& maybeTower = state.slots[slot].tower;
+    if (!maybeTower.has_value()) return false;
+    if (maybeTower->level >= kTowerLevels) return false;
+
+    ++maybeTower->level;
+    return true;
 }
 
 bool CanMerge(const GameState& state, int slotA, int slotB) {
-    (void)state; (void)slotA; (void)slotB;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    if (slotA == slotB) return false;
+    if (slotA < 0 || slotA >= static_cast<int>(state.slots.size())) return false;
+    if (slotB < 0 || slotB >= static_cast<int>(state.slots.size())) return false;
+
+    const auto& optA = state.slots[slotA].tower;
+    const auto& optB = state.slots[slotB].tower;
+    if (!optA.has_value() || !optB.has_value()) return false;
+    if (!optA->def || !optB->def) return false;
+    if (optA->def->id != optB->def->id) return false;
+    if (optA->level != optB->level) return false;
+    if (optA->level >= kTowerLevels) return false;
+
+    return true;
 }
 
 bool MergeTowers(GameState& state, int slotA, int slotB, const Effect& merge) {
-    (void)state; (void)slotA; (void)slotB; (void)merge;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    if (!CanMerge(state, slotA, slotB)) return false;
+
+    Tower& target = *state.slots[slotA].tower;
+    ++target.level;
+    state.slots[slotB].tower.reset();
+
+    if (merge.bonusChance > 0.0f) {
+        std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+        if (dist(state.rng) < merge.bonusChance) {
+            float* statBonus = nullptr;
+            switch (merge.bonusStat) {
+                case BuffStat::Damage:   statBonus = &target.bonus.damage; break;
+                case BuffStat::Range:    statBonus = &target.bonus.range; break;
+                case BuffStat::FireRate: statBonus = &target.bonus.fireRate; break;
+            }
+            if (statBonus) {
+                *statBonus = std::min(kMaxMergeBonus, (*statBonus) * merge.bonusValue);
+            }
+        }
+    }
+    return true;
 }
 
 bool ChangeTowerType(GameState& state, int slot, const std::string& towerId) {
-    (void)state; (void)slot; (void)towerId;
-    // TODO(tower): see tower_system.hpp.
-    return false;
+    if (slot < 0 || slot >= static_cast<int>(state.slots.size())) return false;
+    auto& maybeTower = state.slots[slot].tower;
+    if (!maybeTower.has_value()) return false;
+
+    const TowerDef* nextDef = state.data.FindTower(towerId);
+    if (!nextDef) return false;
+    if (maybeTower->def && maybeTower->def->id == towerId) return false;
+
+    maybeTower->def = nextDef;
+    maybeTower->cooldown = 0.0f;
+    return true;
 }
 
 void UpdateTowers(GameState& state, float dt) {
