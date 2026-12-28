@@ -79,6 +79,18 @@ ctest --test-dir build --output-on-failure
 With Visual Studio, use `.\build\Release\the_last_hand.exe --validate` and add
 `-C Release` to `ctest`.
 
+## 5. Run the tests
+
+After building the project, run the test suite from the repository root:
+
+    ctest --test-dir build --output-on-failure
+
+For Visual Studio builds, specify the configuration:
+
+    ctest --test-dir build -C Release --output-on-failure
+
+CTest automatically discovers test programs registered during CMake configuration.
+
 ## Troubleshooting
 
 | Problem                                             | Fix                                                                                                                                                                                                                                       |
