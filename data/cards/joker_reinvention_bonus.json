@@ -1,0 +1,18 @@
+{
+  "id": "joker_reinvention_bonus",
+  "name": "Reinvention Bonus",
+  "author": "sanvichavan115-png",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Gain 20 coins whenever you play a Retrain card.",
+  "trigger": {
+    "on": "card_played",
+    "effect": "change_tower"
+  },
+  "effects": [
+    {
+      "type": "coins",
+      "value": 20
+    }
+  ]
+}
