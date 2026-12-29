@@ -1,0 +1,13 @@
+{
+  "id": "joker_second_wind",
+  "name": "Second Wind",
+  "author": "sauravkrsingh19",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Whenever you play a level-up card, it triggers 1 extra time and you gain 5 coins.",
+  "trigger": { "on": "card_played", "effect": "level_up" },
+  "retrigger": 1,
+  "effects": [
+    { "type": "coins", "value": 5 }
+  ]
+}
