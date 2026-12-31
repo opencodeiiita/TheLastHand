@@ -1,0 +1,12 @@
+{
+  "id": "joker_blood_price",
+  "name": "Blood Price",
+  "author": "sauravkrsingh19",
+  "pool": "level_end",
+  "weight": 1,
+  "description": "All towers deal 20% more damage, but enemies drop 15% fewer coins.",
+  "effects": [
+    { "type": "buff", "target": "all", "stat": "damage", "value": 1.2 },
+    { "type": "coin_mult", "value": 0.85 }
+  ]
+}
