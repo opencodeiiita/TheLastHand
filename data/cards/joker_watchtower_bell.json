@@ -1,0 +1,14 @@
+{
+  "id": "joker_watchtower_bell",
+  "name": "Watchtower Bell",
+  "author": "AKIB2005",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "At wave start: all towers gain 30% range but shoot 15% slower, +6 coins.",
+  "trigger": { "on": "wave_start" },
+  "effects": [
+    { "type": "buff", "target": "all", "stat": "range", "value": 1.3 },
+    { "type": "buff", "target": "all", "stat": "fire_rate", "value": 0.85 },
+    { "type": "coins", "value": 6 }
+  ]
+}
