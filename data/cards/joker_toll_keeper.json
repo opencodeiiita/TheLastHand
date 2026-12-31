@@ -1,0 +1,12 @@
+{
+  "id": "joker_toll_keeper",
+  "name": "Toll Keeper",
+  "author": "Chirag-2510",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Enemies drop 35% more coins, but all towers lose 10% range.",
+  "effects": [
+    { "type": "coin_mult", "value": 1.35 },
+    { "type": "buff", "target": "all", "stat": "range", "value": 0.9 }
+  ]
+}
