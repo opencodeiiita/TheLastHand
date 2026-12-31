@@ -1,0 +1,13 @@
+{
+  "id": "joker_long_watch",
+  "name": "Long Watch",
+  "author": "sumitjp07",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Archers gain 35% range and 20% damage, while frost towers lose 20% range.",
+  "effects": [
+    { "type": "buff", "target": "archer", "stat": "range", "value": 1.35 },
+    { "type": "buff", "target": "archer", "stat": "damage", "value": 1.2 },
+    { "type": "buff", "target": "frost", "stat": "range", "value": 0.8 }
+  ]
+}
