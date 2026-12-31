@@ -1,0 +1,22 @@
+{
+  "id": "joker_close_combat",
+  "name": "Close Combat",
+  "author": "sanvichavan115-png",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "All towers deal 35% more damage but have 20% less range.",
+  "effects": [
+    {
+      "type": "buff",
+      "target": "all",
+      "stat": "damage",
+      "value": 1.35
+    },
+    {
+      "type": "buff",
+      "target": "all",
+      "stat": "range",
+      "value": 0.8
+    }
+  ]
+}
