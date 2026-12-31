@@ -1,0 +1,13 @@
+{
+  "id": "joker_frost_echo",
+  "name": "Frost Echo",
+  "author": "riddhilahoti-12",
+  "pool": "level_end",
+  "weight": 1,
+  "description": "Whenever you play a frost card, trigger it 1 extra time and gain 8 coins.",
+  "trigger": { "on": "card_played", "tower": "frost" },
+  "retrigger": 1,
+  "effects": [
+    { "type": "coins", "value": 8 }
+  ]
+}
