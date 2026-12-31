@@ -4,7 +4,7 @@
   "author": "sumitjp07",
   "pool": "level_end",
   "weight": 2,
-  "description": "Gain 6 coins whenever you play a card with a coin multiplier effect.",
+  "description": "Gain 6 bonus coins each time you play a card that changes your coin multiplier.",
   "trigger": {
     "on": "card_played",
     "effect": "coin_mult"
