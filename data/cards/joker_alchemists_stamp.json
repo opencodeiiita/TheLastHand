@@ -1,0 +1,18 @@
+{
+  "id": "joker_alchemists_stamp",
+  "name": "Alchemist's Stamp",
+  "author": "SiddheshCodes4554",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Whenever you play a merge card, gain 15 coins.",
+  "trigger": {
+    "on": "card_played",
+    "effect": "merge"
+  },
+  "effects": [
+    {
+      "type": "coins",
+      "value": 15
+    }
+  ]
+}
