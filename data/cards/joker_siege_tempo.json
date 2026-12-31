@@ -1,0 +1,31 @@
+{
+  "id": "joker_siege_tempo",
+  "name": "Siege Tempo",
+  "author": "SiddheshCodes4554",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "At wave start: cannons fire 30% faster and deal 20% more damage, but archers fire 20% slower.",
+  "trigger": {
+    "on": "wave_start"
+  },
+  "effects": [
+    {
+      "type": "buff",
+      "target": "cannon",
+      "stat": "fire_rate",
+      "value": 1.3
+    },
+    {
+      "type": "buff",
+      "target": "cannon",
+      "stat": "damage",
+      "value": 1.2
+    },
+    {
+      "type": "buff",
+      "target": "archer",
+      "stat": "fire_rate",
+      "value": 0.8
+    }
+  ]
+}
