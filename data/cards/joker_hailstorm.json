@@ -1,0 +1,12 @@
+{
+  "id": "joker_hailstorm",
+  "name": "Hailstorm",
+  "author": "Ohyesabhi28",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Archers shoot 50% faster, but each arrow deals 25% less damage.",
+  "effects": [
+    { "type": "buff", "target": "archer", "stat": "fire_rate", "value": 1.5 },
+    { "type": "buff", "target": "archer", "stat": "damage", "value": 0.75 }
+  ]
+}
