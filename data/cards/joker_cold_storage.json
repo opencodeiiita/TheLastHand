@@ -1,0 +1,12 @@
+{
+  "id": "joker_cold_storage",
+  "name": "Cold Storage",
+  "author": "Ohyesabhi28",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Enemies drop 30% more coins, but frost towers shoot 30% slower.",
+  "effects": [
+    { "type": "coin_mult", "value": 1.3 },
+    { "type": "buff", "target": "frost", "stat": "fire_rate", "value": 0.7 }
+  ]
+}
