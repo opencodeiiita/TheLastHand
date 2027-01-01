@@ -22,7 +22,7 @@
 - PlayableProblem() — Checks whether the available data allows the game to start.
 
 ## How It Fits
-ollow this execution sequence when explaining the module:
+follow this execution sequence when explaining the module:
 1. The application starts in main.cpp.
 2. LoadGameData() reads the data directory.
 3. Individual loaders process their respective JSON files.
