@@ -1,0 +1,12 @@
+{
+  "id": "joker_surveyors_lens",
+  "name": "Surveyor's Lens",
+  "author": "Chirag-2510",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "All towers gain 20% range but deal 10% less damage.",
+  "effects": [
+    { "type": "buff", "target": "all", "stat": "range", "value": 1.2 },
+    { "type": "buff", "target": "all", "stat": "damage", "value": 0.9 }
+  ]
+}
