@@ -1,0 +1,13 @@
+{
+  "id": "joker_powder_tax",
+  "name": "Powder Tax",
+  "author": "raghul-2403",
+  "pool": "level_end",
+  "weight": 2,
+  "description": "Gain 8 coins at wave start, but cannons deal 15% less damage for that wave.",
+  "trigger": { "on": "wave_start" },
+  "effects": [
+    { "type": "coins", "value": 8 },
+    { "type": "buff", "target": "cannon", "stat": "damage", "value": 0.85 }
+  ]
+}
